@@ -1,4 +1,4 @@
-package com.ggonlinе.autoclicker;
+package com.ggonline.autoclicker;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
