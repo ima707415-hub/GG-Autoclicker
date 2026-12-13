@@ -12,7 +12,9 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.text.InputType;
 import android.widget.TextView;
 import android.widget.Toast;
 import java.util.ArrayList;
@@ -130,6 +132,41 @@ public class FloatingClickerService extends Service {
         label.setTextColor(Color.WHITE);
         label.setTextSize(12);
         panel.addView(label);
+
+        LinearLayout intervalRow = new LinearLayout(this);
+        intervalRow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView intervalLabel = new TextView(this);
+        intervalLabel.setText("Интервал (1–1000 мс): ");
+        intervalLabel.setTextColor(Color.WHITE);
+        intervalLabel.setTextSize(12);
+        EditText intervalInput = new EditText(this);
+        intervalInput.setSingleLine(true);
+        intervalInput.setInputType(InputType.TYPE_CLASS_NUMBER);
+        intervalInput.setText("500");
+        intervalInput.setTextColor(Color.WHITE);
+        intervalInput.setHintTextColor(Color.LTGRAY);
+        intervalInput.setHint("мс");
+        intervalInput.setEms(4);
+        Button applyInterval = new Button(this);
+        applyInterval.setText("OK");
+        applyInterval.setOnClickListener(v -> {
+            String value = intervalInput.getText().toString().trim();
+            try {
+                long requested = Long.parseLong(value);
+                if (requested < 1 || requested > 1000) {
+                    Toast.makeText(this, "Допустимо от 1 до 1000 мс", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                interval = requested;
+                Toast.makeText(this, "Интервал: " + interval + " мс", Toast.LENGTH_SHORT).show();
+            } catch (NumberFormatException ex) {
+                Toast.makeText(this, "Введи число от 1 до 1000", Toast.LENGTH_SHORT).show();
+            }
+        });
+        intervalRow.addView(intervalLabel);
+        intervalRow.addView(intervalInput, new LinearLayout.LayoutParams(dp(64), dp(48)));
+        intervalRow.addView(applyInterval, new LinearLayout.LayoutParams(dp(64), dp(48)));
+        panel.addView(intervalRow);
 
         LinearLayout controls = new LinearLayout(this);
         Button start = new Button(this);
