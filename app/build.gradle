@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.ggonlinе.autoclicker'
+    namespace 'com.ggonline.autoclicker'
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.ggonlinе.autoclicker'
+        applicationId 'com.ggonline.autoclicker'
         minSdk 26
         targetSdk 35
         versionCode 1
