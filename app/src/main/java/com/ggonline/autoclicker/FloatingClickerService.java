@@ -1,4 +1,4 @@
-package com.ggonlinе.autoclicker;
+package com.ggonline.autoclicker;
 
 import android.app.Service;
 import android.content.Intent;
